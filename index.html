@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Word Ladder</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #2a1e14; --accent: #e2a33c; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Word Ladder game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap a letter of the current word, then choose a new letter to replace it. Each new word must be a real English word. Keep changing one letter at a time until you reach the goal word, ideally in the fewest steps.", "controls": [{"input": "Tap a letter", "action": "Choose which letter to change"}, {"input": "Tap a key", "action": "Replace it with a new letter"}, {"input": "Arrow keys + typing", "action": "Pick a position and type a letter"}, {"input": "Undo / Backspace", "action": "Remove the last rung"}, {"input": "Hint", "action": "Highlight a good next move"}], "tips": ["Look at which letters the start and goal share in the same position.", "Vowels are the most flexible letters to change.", "Sometimes you must move away from the goal to find a way through.", "The green dots on the goal word show letters already matched."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="dict.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Word Ladder",
+  "description": "Turn one word into another by changing a single letter at a time, with a real word on every rung. Free word ladder puzzle in your browser.",
+  "about": "Word Ladder is the classic word puzzle invented by Lewis Carroll, author of Alice in Wonderland. You start at the top of a wooden ladder with one word and must reach the goal word at the bottom. On every rung you may change exactly one letter, and the result must always be a real English word: COLD, CORD, CARD, WARD, WARM.\n\nTap the letter you want to change and pick a new one from the keyboard. If it makes a word, it becomes the next rung, carved on a wooden tile. If not, the ladder shakes and you can try another letter. Green dots on the goal word show which letters are already in place.\n\nEvery puzzle is generated from a large dictionary and checked to have a route through common words, and the game always knows the fewest steps possible. Match that number for three stars. Undo freely, ask for a hint that points to a good next letter, and choose four or five letter words.",
+  "howToPlay": "Tap a letter of the current word, then choose a new letter to replace it. Each new word must be a real English word. Keep changing one letter at a time until you reach the goal word, ideally in the fewest steps.",
+  "controls": [
+    {
+      "input": "Tap a letter",
+      "action": "Choose which letter to change"
+    },
+    {
+      "input": "Tap a key",
+      "action": "Replace it with a new letter"
+    },
+    {
+      "input": "Arrow keys + typing",
+      "action": "Pick a position and type a letter"
+    },
+    {
+      "input": "Undo / Backspace",
+      "action": "Remove the last rung"
+    },
+    {
+      "input": "Hint",
+      "action": "Highlight a good next move"
+    }
+  ],
+  "tips": [
+    "Look at which letters the start and goal share in the same position.",
+    "Vowels are the most flexible letters to change.",
+    "Sometimes you must move away from the goal to find a way through.",
+    "The green dots on the goal word show letters already matched."
+  ],
+  "faq": [
+    {
+      "question": "Is Word Ladder free to play?",
+      "answer": "Yes. Word Ladder is free and runs in your browser, with no download or account."
+    },
+    {
+      "question": "Which words are allowed?",
+      "answer": "Any English word in the built-in dictionary, including plurals and verb forms. Proper names and offensive words are not included."
+    },
+    {
+      "question": "Is every ladder solvable?",
+      "answer": "Yes. Each puzzle is checked by the game, which knows a route between the two words and the fewest steps possible."
+    }
+  ],
+  "category": "Word",
+  "tags": [
+    "word ladder",
+    "doublets",
+    "vocabulary",
+    "word puzzle",
+    "letters"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
