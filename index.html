@@ -1,36 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
   <title>Word Ladder</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <style>:root { --bg: #2a1e14; --accent: #e2a33c; }</style>
 </head>
 <body>
-  <main id="game-container">
-    <canvas id="game" aria-label="Word Ladder game area"></canvas>
+  <main id="app">
+    <section id="play" class="hidden" aria-label="Word Ladder game">
+      <header id="head">
+        <div id="goal-box">
+          <div id="goal-line"></div>
+          <div id="steps-line"></div>
+        </div>
+        <div class="topbar">
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
 
-    <div class="topbar">
-      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
-      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
-    </div>
+      <div id="ladder" aria-label="Ladder of words"></div>
+      <p id="msg" aria-live="polite"></p>
 
-    <!-- Menu / pausa / fine partita -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-content">
-        <h1 id="overlay-title"></h1>
-        <p id="overlay-text"></p>
-        <div id="overlay-choices"></div>
-        <div id="overlay-buttons"></div>
+      <div id="controls">
+        <button id="btn-undo" class="pp-btn ctl" type="button">↶ Undo</button>
+        <button id="btn-hint" class="pp-btn ctl" type="button">Hint</button>
+      </div>
+      <div id="kb-box">
+        <div id="kb" class="hidden" role="group" aria-label="Letter keyboard"></div>
+        <p id="kb-hint">Tap a letter to change it</p>
+      </div>
+    </section>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2a1a08"/><rect x="9" y="6" width="4" height="40" rx="2" fill="#8a5a30"/><rect x="39" y="6" width="4" height="40" rx="2" fill="#8a5a30"/><g fill="#f7e8c3"><rect x="15" y="9" width="10" height="10" rx="2.5"/><rect x="27" y="9" width="10" height="10" rx="2.5"/><rect x="15" y="21" width="10" height="10" rx="2.5"/><rect x="15" y="33" width="10" height="10" rx="2.5"/></g><rect x="27" y="21" width="10" height="10" rx="2.5" fill="#e2a33c"/><rect x="27" y="33" width="10" height="10" rx="2.5" fill="#c8b89a"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Word Ladder</h1>
+            <p class="pp-start-lead">Climb from the top word to the goal by changing one letter at a time. Every rung of the ladder has to be a real word.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1a08"/><rect x="38" y="6" width="6" height="78" rx="3" fill="#8a5a30"/><rect x="116" y="6" width="6" height="78" rx="3" fill="#8a5a30"/><g fill="#f7e8c3"><rect x="48" y="10" width="15" height="15" rx="3"/><rect x="65" y="10" width="15" height="15" rx="3"/><rect x="82" y="10" width="15" height="15" rx="3"/><rect x="99" y="10" width="15" height="15" rx="3"/><rect x="48" y="29" width="15" height="15" rx="3"/><rect x="65" y="29" width="15" height="15" rx="3"/><rect x="99" y="29" width="15" height="15" rx="3"/><rect x="48" y="48" width="15" height="15" rx="3"/><rect x="65" y="48" width="15" height="15" rx="3"/><rect x="82" y="48" width="15" height="15" rx="3"/><rect x="99" y="48" width="15" height="15" rx="3"/></g><rect x="82" y="29" width="15" height="15" rx="3" fill="#e2a33c"/><g fill="#c8b89a"><rect x="48" y="67" width="15" height="15" rx="3"/><rect x="65" y="67" width="15" height="15" rx="3"/><rect x="82" y="67" width="15" height="15" rx="3"/><rect x="99" y="67" width="15" height="15" rx="3"/></g><circle cx="110" cy="71" r="3" fill="#5ac86e"/></svg>
+            <h2 class="pp-mode-title">4 letters</h2>
+            <p class="pp-mode-text">COLD → WARM in a few steps. The classic ladder.</p>
+            <button id="btn-4" class="pp-btn primary" type="button">New ladder</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2a1a08"/><rect x="30" y="6" width="6" height="78" rx="3" fill="#8a5a30"/><rect x="124" y="6" width="6" height="78" rx="3" fill="#8a5a30"/><g fill="#f7e8c3"><rect x="40" y="10" width="15" height="15" rx="3"/><rect x="57" y="10" width="15" height="15" rx="3"/><rect x="74" y="10" width="15" height="15" rx="3"/><rect x="91" y="10" width="15" height="15" rx="3"/><rect x="108" y="10" width="15" height="15" rx="3"/><rect x="40" y="29" width="15" height="15" rx="3"/><rect x="57" y="29" width="15" height="15" rx="3"/><rect x="91" y="29" width="15" height="15" rx="3"/><rect x="108" y="29" width="15" height="15" rx="3"/><rect x="40" y="48" width="15" height="15" rx="3"/><rect x="57" y="48" width="15" height="15" rx="3"/><rect x="74" y="48" width="15" height="15" rx="3"/><rect x="91" y="48" width="15" height="15" rx="3"/><rect x="108" y="48" width="15" height="15" rx="3"/></g><rect x="74" y="29" width="15" height="15" rx="3" fill="#e2a33c"/><g fill="#c8b89a"><rect x="40" y="67" width="15" height="15" rx="3"/><rect x="57" y="67" width="15" height="15" rx="3"/><rect x="74" y="67" width="15" height="15" rx="3"/><rect x="91" y="67" width="15" height="15" rx="3"/><rect x="108" y="67" width="15" height="15" rx="3"/></g><circle cx="119" cy="71" r="3" fill="#5ac86e"/></svg>
+            <h2 class="pp-mode-title">5 letters</h2>
+            <p class="pp-mode-text">Longer words, longer ladders, trickier rungs.</p>
+            <button id="btn-5" class="pp-btn primary" type="button">New ladder</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#2a1a08"/><rect x="9" y="6" width="4" height="40" rx="2" fill="#8a5a30"/><rect x="39" y="6" width="4" height="40" rx="2" fill="#8a5a30"/><g fill="#f7e8c3"><rect x="15" y="9" width="10" height="10" rx="2.5"/><rect x="27" y="9" width="10" height="10" rx="2.5"/><rect x="15" y="21" width="10" height="10" rx="2.5"/><rect x="15" y="33" width="10" height="10" rx="2.5"/></g><rect x="27" y="21" width="10" height="10" rx="2.5" fill="#e2a33c"/><rect x="27" y="33" width="10" height="10" rx="2.5" fill="#c8b89a"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Word Ladder</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-extra" class="pp-btn hidden" type="button">New ladder</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
-  <script>window.PP_INFO = {"howToPlay": "Tap a letter of the current word, then choose a new letter to replace it. Each new word must be a real English word. Keep changing one letter at a time until you reach the goal word, ideally in the fewest steps.", "controls": [{"input": "Tap a letter", "action": "Choose which letter to change"}, {"input": "Tap a key", "action": "Replace it with a new letter"}, {"input": "Arrow keys + typing", "action": "Pick a position and type a letter"}, {"input": "Undo / Backspace", "action": "Remove the last rung"}, {"input": "Hint", "action": "Highlight a good next move"}], "tips": ["Look at which letters the start and goal share in the same position.", "Vowels are the most flexible letters to change.", "Sometimes you must move away from the goal to find a way through.", "The green dots on the goal word show letters already matched."]};</script>
-  <script src="kit.js"></script>
-  <script src="art.js"></script>
   <script src="dict.js"></script>
   <script src="game.js"></script>
 </body>
