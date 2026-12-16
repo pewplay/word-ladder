@@ -5,6 +5,9 @@
 //  a real word. Tap the letter to change, then pick the new one.
 //  Puzzles are always solvable through common words, and the
 //  game knows the fewest steps possible (par).
+//  Zero-bar HUD: mode top-left, start/steps/goal big top-centre,
+//  red fullscreen + pause/sound top-right (also in the menu).
+//  Single player, so no ping.
 //  Word list: dict.js, the PewPlay word list (tools/pezzi).
 // ================================================================
 (function () {
@@ -19,7 +22,9 @@
   const $ = id => document.getElementById(id);
   const els = {
     start: $('start'), play: $('play'), overlay: $('overlay'),
-    goalLine: $('goal-line'), stepsLine: $('steps-line'), ladder: $('ladder'),
+    sbStart: $('sb-start'), sbGoal: $('sb-goal'), sbSteps: $('sb-steps'), stepsLine: $('steps-line'),
+    hudMode: $('hud-mode'), hudModeName: $('hud-mode-name'), scoreboard: $('scoreboard'),
+    ladder: $('ladder'),
     msg: $('msg'), kb: $('kb'), kbHint: $('kb-hint'),
     btnUndo: $('btn-undo'), btnHint: $('btn-hint'), btnSound: $('btn-sound'),
     record: $('record'), ovTitle: $('ov-title'), ovText: $('ov-text'),
@@ -211,9 +216,12 @@
     }
   }
   function paintHead() {
-    els.goalLine.textContent = G.a.toUpperCase() + ' → ' + G.b.toUpperCase();
-    els.stepsLine.textContent = 'Steps ' + (G.steps.length - 1) + ' · fewest possible ' + G.par
+    els.sbStart.textContent = G.a.toUpperCase();
+    els.sbGoal.textContent = G.b.toUpperCase();
+    els.sbSteps.textContent = G.steps.length - 1;
+    els.stepsLine.textContent = 'steps · fewest ' + G.par
       + (G.hints ? ' · hints ' + G.hints : '');
+    els.hudModeName.textContent = G.n + ' letters';
     els.btnUndo.disabled = G.steps.length < 2 || G.done;
     els.btnHint.disabled = G.done;
   }
@@ -295,6 +303,8 @@
     store.set('played', store.get('played', 0) + 1);
     els.start.classList.add('hidden');
     els.play.classList.remove('hidden');
+    els.hudMode.classList.remove('hidden');
+    els.scoreboard.classList.remove('hidden');
     els.overlay.classList.add('hidden');
     els.msg.textContent = '';
     paintAll();
@@ -303,6 +313,8 @@
     playing = false; overlayKind = null;
     els.overlay.classList.add('hidden');
     els.play.classList.add('hidden');
+    els.hudMode.classList.add('hidden');
+    els.scoreboard.classList.add('hidden');
     els.start.classList.remove('hidden');
     const solved = store.get('solved', 0), perfect = store.get('perfect', 0), played = store.get('played', 0);
     els.record.textContent = played
@@ -368,6 +380,7 @@
 
   document.addEventListener('keydown', e => {
     if (e.code === 'Escape') {
+      if (fsElement()) return; // Esc esce dal fullscreen, niente pausa
       if (overlayKind === 'pause') closePanel();
       else if (playing && G && G.pick >= 0 && !overlayKind) { G.pick = -1; paintLadder(); paintKb(); }
       else pause();
@@ -385,6 +398,33 @@
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => { if (playing && G) paintLadder(); }, 120);
+  });
+
+  // ── fullscreen: pulsante rosso dentro il gioco, anche in menu ──
+  // Safari iPhone non ha il fullscreen degli elementi: pulsante nascosto.
+  // Se la richiesta viene rifiutata (iframe senza allowfullscreen) si nasconde.
+  const btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    const el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', e => {
+    e.currentTarget.blur();
+    try {
+      let pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        const el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(() => btnFs.classList.add('hidden'));
+    } catch (err) { btnFs.classList.add('hidden'); }
   });
 
   paintSound();
