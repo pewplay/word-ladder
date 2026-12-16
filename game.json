@@ -2,11 +2,11 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Word Ladder",
   "description": "Turn one word into another by changing a single letter at a time, with a real word on every rung. Free word ladder puzzle in your browser.",
-  "about": "Word Ladder is the classic word puzzle invented by Lewis Carroll, author of Alice in Wonderland. You start at the top of a wooden ladder with one word and must reach the goal word at the bottom. On every rung you may change exactly one letter, and the result must always be a real English word: COLD, CORD, CARD, WARD, WARM.\n\nTap the letter you want to change and pick a new one from the keyboard. If it makes a word, it becomes the next rung, carved on a wooden tile. If not, the ladder shakes and you can try another letter. Green dots on the goal word show which letters are already in place.\n\nEvery puzzle is generated from the PewPlay word list and checked to have a route through common words, and the game always knows the fewest steps possible. Match that number for three stars. Undo freely, ask for a hint that points to a good next letter, and choose four or five letter words.",
-  "howToPlay": "Tap a letter of the current word, then choose a new letter to replace it. Each new word must be a real English word. Keep changing one letter at a time until you reach the goal word, ideally in the fewest steps.",
+  "about": "Word Ladder is the classic word puzzle invented by Lewis Carroll, author of Alice in Wonderland, set on a wooden ladder leaning against a sage-green library wall. You start at the top with one word and must reach the goal word at the bottom. On every rung you may change exactly one letter, and the result must always be a real English word: COLD, CORD, CARD, WARD, WARM.\n\nTap the letter tile you want to change and pick a new one from the keyboard. If it makes a word, it becomes the next rung on the ladder. If not, the rung shakes and you can try another letter. Green dots on the goal word show which letters are already in place, and the start word, your step count and the goal sit big at the top of the screen.\n\nEvery puzzle is generated from the PewPlay word list and checked to have a route through common words, and the game always knows the fewest steps possible. Match that number for three stars. Undo freely, ask for a hint that points to a good next letter, and choose four or five letter words — fresh ladders forever. The red button at the top right switches to fullscreen.",
+  "howToPlay": "Tap a letter tile of the current word, then choose a new letter to replace it. Each new word must be a real English word. Keep changing one letter at a time until you reach the goal word at the bottom of the ladder, ideally in the fewest steps.",
   "controls": [
     {
-      "input": "Tap a letter",
+      "input": "Tap a letter tile",
       "action": "Choose which letter to change"
     },
     {
@@ -27,7 +27,11 @@
     },
     {
       "input": "Esc",
-      "action": "Pause"
+      "action": "Pause (or leave fullscreen)"
+    },
+    {
+      "input": "Red button, top right",
+      "action": "Fullscreen"
     }
   ],
   "tips": [
@@ -48,6 +52,10 @@
     {
       "question": "Is every ladder solvable?",
       "answer": "Yes. Each puzzle is checked by the game, which knows a route between the two words and the fewest steps possible."
+    },
+    {
+      "question": "Can I play Word Ladder in fullscreen?",
+      "answer": "Yes. Tap the red button at the top right. On iPhones, where Safari does not offer fullscreen for games, the button is hidden."
     }
   ],
   "category": "Word",
