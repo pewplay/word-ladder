@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Word Ladder",
-  "description": "Turn one word into another by changing a single letter at a time, with a real word on every rung. Free word ladder puzzle in your browser.",
-  "about": "Word Ladder is the classic word puzzle invented by Lewis Carroll, author of Alice in Wonderland, set on a wooden ladder leaning against a sage-green library wall. You start at the top with one word and must reach the goal word at the bottom. On every rung you may change exactly one letter, and the result must always be a real English word: COLD, CORD, CARD, WARD, WARM.\n\nTap the letter tile you want to change and pick a new one from the keyboard. If it makes a word, it becomes the next rung on the ladder. If not, the rung shakes and you can try another letter. Green dots on the goal word show which letters are already in place, and the start word, your step count and the goal sit big at the top of the screen.\n\nEvery puzzle is generated from the PewPlay word list and checked to have a route through common words, and the game always knows the fewest steps possible. Match that number for three stars. Undo freely, ask for a hint that points to a good next letter, and choose four or five letter words — fresh ladders forever. The red button at the top right switches to fullscreen.",
-  "howToPlay": "Tap a letter tile of the current word, then choose a new letter to replace it. Each new word must be a real English word. Keep changing one letter at a time until you reach the goal word at the bottom of the ladder, ideally in the fewest steps.",
+  "seoTitle": "Word Ladder: Free Online Word Puzzle Game",
+  "description": "Word Ladder is a free browser word puzzle: change one letter per rung to turn the start word into the goal, using real words only.",
+  "about": "Word Ladder is the classic word puzzle invented by Lewis Carroll, author of Alice in Wonderland, set on a wooden ladder leaning against a sage-green library wall. You start at the top with one word and must reach the goal word at the bottom. On every rung you may change exactly one letter, and the result must always be a real English word: COLD, CORD, CARD, WARD, WARM.\n\nTap the letter tile you want to change and pick a new one from the keyboard. If it makes a word, it becomes the next rung on the ladder. If not, the rung shakes and you can try another letter. Green dots on the goal word show which letters are already in place, and the start word, your step count and the goal sit big at the top of the screen.\n\nEvery puzzle is generated from the PewPlay word list and checked to have a route through common words, and the game always knows the fewest steps possible. Match that number for three stars. Undo freely, ask for a hint that points to a good next letter, and choose four or five letter words — fresh ladders forever.",
+  "howToPlay": "Word Ladder is a word puzzle where you turn a start word into a goal word one letter at a time. Tap a letter tile in the current word, then choose a new letter to replace it. Every new word must be a real English word, or the rung shakes and you try another letter. Green dots on the goal word show which letters are already in place.\n\nYou complete the puzzle when you reach the goal word at the bottom of the ladder. Your step count is shown, and matching the fewest possible steps earns three stars. You can undo freely or ask for a hint that points to a good next letter. Choose four-letter or five-letter words and play as many fresh ladders as you like.",
   "controls": [
     {
       "input": "Tap a letter tile",
@@ -41,6 +42,14 @@
     "The green dots on the goal word show letters already matched."
   ],
   "faq": [
+    {
+      "question": "How do you play Word Ladder?",
+      "answer": "Change a single letter on each rung to form a new real word, and keep going until you arrive at the goal. COLD, CORD, CARD, WARD, WARM is one example."
+    },
+    {
+      "question": "Who invented the word ladder puzzle?",
+      "answer": "The classic word ladder was invented by Lewis Carroll, the author of Alice in Wonderland. Here you solve it with four or five letter words."
+    },
     {
       "question": "Is Word Ladder free to play?",
       "answer": "Yes. Word Ladder is free and runs in your browser, with no download or account."
